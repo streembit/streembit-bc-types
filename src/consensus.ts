@@ -62,6 +62,18 @@ export interface BootstrapPolicy {
     approvalSender: string;             // validatorId whose address sends the approveApplication transaction
 }
 
+/**
+ * A published policy file: the bootstrap policy and the genesis timestamp of one network. A node loads the file
+ * its config names and writes the policy and the timestamp into a store that has no policy yet.
+ */
+export interface BootstrapPolicyFile {
+    name: string;                       // the file's own name with its version, for example mainnet-1
+    network: string;                    // the network name, as in the node config
+    chainId: number;                    // the chain id of that network
+    genesisTimestamp: number;           // the start time of the chain, in milliseconds
+    policy: BootstrapPolicy;
+}
+
 /** Written once by approveApplication when the bootstrap completes; the bootstrap permissions end with it */
 export interface BootstrapCompletion {
     completedAt: number;                // the approving transaction's timestamp
