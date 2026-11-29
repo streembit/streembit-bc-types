@@ -5,12 +5,10 @@
  */
 
 import { AssetId } from './asset';
-import type { BootstrapPolicy } from './consensus';
 
 
 // Transaction types as defined in master spec
 export enum TxType {
-    GENESIS = 'genesis',  
     TRANSFER = 'transfer',
     CONTRACT = 'contract',
     CONTRACT_CALL = 'contract_call',
@@ -24,12 +22,6 @@ export interface TransactionSignature {
     publickey: string;            // Signer's public key (hex, compressed 33 bytes }
     signature: string;            // Signer's signature (hex)
 };
-
-export const GENESIS_FROM: string = 'GENESIS';
-export const GENESIS_PUBKEY = '0'.repeat(66);
-export const GENESIS_SIGNATURE: string = 'GENESIS_SIGNATURE';
-export const GENESIS_TX_SIGNATURE: TransactionSignature = { "publickey": GENESIS_PUBKEY, "signature": GENESIS_SIGNATURE };
-export const GENESIS_SALT: string = 'GENESIS_SALT';
 
 // In Phase 1-Alpha defined here as fixed. Get it from global config in Phase 1-Beta and later
 export const SBRIT_FEE_AMOUNT: string = '0.01';
@@ -110,21 +102,6 @@ export interface ContractTransaction extends TransactionBase {
     location: typeof DEFAULT_LOCATION.location;
 }
 
-// The single genesis transaction: it records the bootstrap policy and creates no SBRIT
-export interface GenesisPolicyTx extends Omit<TransactionBase, 'fee'> {
-    type: TxType.GENESIS;
-    from: typeof GENESIS_FROM;
-    to: typeof GENESIS_FROM;
-    amount: '0';
-    sequence: 0;
-    timestamp: number;              // the genesis block timestamp
-    signature: [typeof GENESIS_TX_SIGNATURE];
-    policy: BootstrapPolicy;
-    fee: null;                      // Genesis transactions have no fees
-}
-
-// END Genesis only
-
 // Transfer transaction
 export interface TransferTransaction extends TransactionBase {
     type: TxType.TRANSFER;
@@ -147,7 +124,7 @@ export interface ContractCallTransaction extends ContractTransaction {
 
 
 // Bootstrap transactions: fee-free by type; valid only while the bootstrap is open, for the senders the
-// bootstrap policy recorded by genesis names. Genesis creates no SBRIT, so no bootstrap transaction can pay a fee.
+// bootstrap policy in the chain state names. No SBRIT exists while the bootstrap is open, so no bootstrap transaction can pay a fee.
 
 // System contract deployment during the bootstrap, signed by the policy's Accountable Node
 export interface BootstrapDeployTx extends Omit<ContractTx, 'type' | 'fee'> {
@@ -324,7 +301,6 @@ export interface MultisigListResponse {
 
 // Union type for all transactions
 export type Transaction =
-    | GenesisPolicyTx
     | TransferTransaction
     | ContractCallTransaction
     | ContractTx

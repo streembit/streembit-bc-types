@@ -35,18 +35,10 @@ const NS = {
     META_TIP: 'meta/tiphash',                   // Current chain tip hash
     META_BLOCK_COUNT: 'meta/blockcount',        // Total number of blocks
 
-    // Genesis & chain initialization
-    GENESIS_PROCESSED: 'genesis/processed',     // Boolean flag: has genesis been processed?
-    /*
-    genesis/config/<param> → genesis parameters    
-    genesis/ config / governance_alias    → 'Cgov123abc...'
-    genesis / config / treasury_alias      → 'Ctreas456def...'
-    genesis / config / genesis_timestamp   → 1735689600
-    */
-    GENESIS_CONFIG: 'genesis/config/',         
-    GENESIS_BLOCK: 'genesis/block',             // Reference to the genesis block genesis/block<genesis block data>
+    // Chain initialization: genesis/config/timestamp → the genesis timestamp; genesis/config/treasury_cid → the treasury contract address
+    GENESIS_CONFIG: 'genesis/config/',
 
-    // Bootstrap: bootstrap/policy → BootstrapPolicy JSON (written by genesis); bootstrap/completed → BootstrapCompletion JSON
+    // Bootstrap: bootstrap/policy → BootstrapPolicy JSON (written from the policy file); bootstrap/completed → BootstrapCompletion JSON
     BOOTSTRAP: 'bootstrap/',
 
     // Accounts & balances
@@ -113,15 +105,11 @@ export const NSkey = {
     blockData: (blockHash: string) => `${NS.BLOCK_DATA}${blockHash}`,
     blockIndex: (blockHash: string) => `${NS.BLOCK_INDEX}${blockHash}`,
 
-    genesisConfig: (param: string) => `${NS.GENESIS_CONFIG}${param}`,
-    genesisProcessed: () => NS.GENESIS_PROCESSED,
-    genesisBlock: () => NS.GENESIS_BLOCK,
-
-    // Specific genesis config helpers
+    // Chain initialization keys
     treasuryCID: () => `${NS.GENESIS_CONFIG}treasury_cid`,
     genesisTimestamp: () => `${NS.GENESIS_CONFIG}timestamp`,
 
-    // Bootstrap policy recorded by genesis, and the completion record written by approveApplication
+    // Bootstrap policy written from the policy file, and the completion record written by approveApplication
     bootstrapPolicy: () => `${NS.BOOTSTRAP}policy`,
     bootstrapCompletion: () => `${NS.BOOTSTRAP}completed`,
 

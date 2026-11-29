@@ -27,7 +27,7 @@ export interface SetVerdict {
 export interface SetAttestation {
     setNumber: number;              // The creator's set counter, for the logs
     parentHash: string;             // Hash of the block the set was checked on; equals BlockHeader.parentHash
-    validatorId: string;            // Node id of the attesting validator, or the genesis validator id under bootstrap
+    validatorId: string;            // Node id of the attesting validator
     attestorPubKey: string;         // Attester's public key (hex)
     verdicts: SetVerdict[];         // One per transaction of the set, in set order
     signature: string;              // Over the attestation preimage, see above
@@ -43,8 +43,8 @@ export interface BlockHeader {
     // Merkle roots
     txRoot: string;                         // rename merkleRoot -> txRoot
     timestamp: number;                      // Unix timestamp
-    parentHash: string;                     // Hash of the previous block; GENESIS_PARENT_HASH for the genesis block
-    attestation: SetAttestation;            // The set attestation the block carries; GENESIS_ATTESTATION for the genesis block
+    parentHash: string;                     // Hash of the previous block; GENESIS_PARENT_HASH for the first block
+    attestation: SetAttestation;            // The set attestation the block carries
     creatorApproval: CreatorApproval;
 }
 
@@ -53,23 +53,8 @@ export interface Block {
     transactions: Transaction[];  
 }
 
-export const GENESIS_CREATOR: CreatorApproval = { "creatorId": '0', "creatorPubKey": '0', "signature": '0' };
-
+// The parent of the first block: an empty chain has this value as its tip
 export const GENESIS_PARENT_HASH: string = '0'.repeat(64);
-export const GENESIS_ATTESTATION: SetAttestation = { setNumber: 0, parentHash: GENESIS_PARENT_HASH, validatorId: '0', attestorPubKey: '0', verdicts: [], signature: '0' };
-
-export interface GenesisBlockheader extends BlockHeader {
-    timestamp: number;                              // Fixed timestamp for genesis block
-    parentHash: typeof GENESIS_PARENT_HASH;
-    attestation: typeof GENESIS_ATTESTATION;        // No set attestation in the genesis block
-    creatorApproval: typeof GENESIS_CREATOR;        // No creator approval in genesis block
-}
-
-
-export interface GenesisBlock extends Block {
-    header: GenesisBlockheader;
-    transactions: Transaction[];  
-}
 
 // For storage: bidx/<blockHash> -> BlockIndex
 export interface BlockIndex {

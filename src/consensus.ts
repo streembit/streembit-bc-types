@@ -52,8 +52,8 @@ export const BOOTSTRAP_MIN_VALIDATORS = 2;
 
 /**
  * The bootstrap policy: the selected Accountable Node, the admitted genesis validators and the approval rule of the
- * Accountable Node's application. Every node holds the same policy in its config; the genesis block records it,
- * and each node compares the recorded policy with its own before it applies genesis.
+ * Accountable Node's application. Every node loads the same policy from the policy file its config names and
+ * writes it into a store that has no policy yet.
  */
 export interface BootstrapPolicy {
     accountableNode: { nodeId: string; publicKey: string };

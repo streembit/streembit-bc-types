@@ -20,15 +20,8 @@ export interface AssetMeta {
 export interface SBRITConfig {
   symbol: 'SBRIT';
   decimals: 8;
-  totalSupply: string;         
-  
-  // Genesis allocation per white paper
-  genesisAllocation: {
-    foundation: string;        
-    collaborators: string;   
-    reserve: string;          
-  };
-  
+  totalSupply: string;
+
   // Use cases
   uses: readonly [
     'poc_deposits',           // Security deposits for validators
