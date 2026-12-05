@@ -51,12 +51,12 @@ test('POC_CONSTANTS.DEFAULT_QUORUM_THRESHOLD has correct value', () => {
   assert.strictEqual(POC_CONSTANTS.DEFAULT_QUORUM_THRESHOLD, 0.67);
 });
 
-test('ADDRESS_PREFIX_USER has correct value for S prefix', () => {
-  assert.strictEqual(ADDRESS_PREFIX_USER, 0x3F);
+test('ADDRESS_PREFIX_USER has correct value for SB prefix', () => {
+  assert.strictEqual(ADDRESS_PREFIX_USER, 0xAA2B);
 });
 
-test('ADDRESS_PREFIX_CONTRACT has correct value for C prefix', () => {
-  assert.strictEqual(ADDRESS_PREFIX_CONTRACT, 0x1C);
+test('ADDRESS_PREFIX_CONTRACT has correct value for CB prefix', () => {
+  assert.strictEqual(ADDRESS_PREFIX_CONTRACT, 0x4B87);
 });
 
 test('SALE_ACCEPTANCE_KIND is the kind of the external payment contract buyer acceptance', () => {

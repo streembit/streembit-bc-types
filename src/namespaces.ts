@@ -31,6 +31,7 @@ const NS = {
     TX_INDEX: 'tx/',                            // tx/<txid> → Block hash of the block holding the transaction (one tx per block)
     ADDRESS_TX: 'addrtx/',                      // addrtx/<address>/<PAD20(blockCount)> → Block hash; newest first on reverse iteration
     STATE_DIFF: 'statediff/',                   // statediff/<height> → StateDiff JSON: accounts the block changed, for the read mirror
+    BLOCK_BATCH: 'batch/',                      // batch/<height> → The batch entry of the block: the store operations a standby machine of the Accountable Node writes
 
     META_TIP: 'meta/tiphash',                   // Current chain tip hash
     META_BLOCK_COUNT: 'meta/blockcount',        // Total number of blocks
@@ -83,7 +84,7 @@ const NS = {
     // Lookup requests a contract writes for the Accountable Node: lookup/request/<cid>/<id> → LookupRequest JSON
     LOOKUP_REQUEST: 'lookup/request/',
 
-    // Identity attestations by the Foundation: identity/<address> → IdentityRecord JSON
+    // Identity attestations: identity/<address> → IdentityRecord JSON
     IDENTITY: 'identity/'
 
 } as const;
@@ -175,6 +176,7 @@ export const NSkey = {
     addressTx: (address: string, blockCount: number) => `${NS.ADDRESS_TX}${address}/${PAD20(blockCount)}`,
     addressTxPrefix: (address: string) => `${NS.ADDRESS_TX}${address}/`,
     stateDiff: (height: number) => `${NS.STATE_DIFF}${height}`,
+    blockBatch: (height: number) => `${NS.BLOCK_BATCH}${height}`,
 
     multisigPending: (id: string) => `${NS.MULTISIG}pending/${id}`,
 

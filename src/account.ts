@@ -4,8 +4,9 @@
  * Single address for both users and contracts
  */
 
-export const ADDRESS_PREFIX_USER = 0x3F;        // 'S' prefix for user accounts
-export const ADDRESS_PREFIX_CONTRACT = 0x1C;    // 'C' prefix for contract addresses
+// The two version bytes of an address, first byte high; the payload is 32 bytes
+export const ADDRESS_PREFIX_USER = 0xAA2B;      // 0xAA 0x2B: 'SB' prefix for user accounts
+export const ADDRESS_PREFIX_CONTRACT = 0x4B87;  // 0x4B 0x87: 'CB' prefix for contract addresses
 
 
 // Account types

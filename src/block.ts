@@ -3,14 +3,13 @@
  * As defined in white paper section "Block production" and master spec section 4.1
  */
 
-import type { Transaction } from './transaction';
+import type { Transaction, TransactionSignature } from './transaction';
 import type { AssetId } from './asset';
 
 
-export interface CreatorApproval {
+// The creator's signature envelope (publickey, scheme, signature) with the creator's id
+export interface CreatorApproval extends TransactionSignature {
     creatorId: string;              // address or 32B id
-    creatorPubKey: string;          // Attestor's public key (hex)
-    signature: string;              // TODO: sign what eg. in transaction attestation the validator Sign(H(chainId || txid || from || sequence))
 }
 
 /** One verdict of the set attestation: the transaction id and whether the validator found it valid. */
@@ -28,9 +27,10 @@ export interface SetAttestation {
     setNumber: number;              // The creator's set counter, for the logs
     parentHash: string;             // Hash of the block the set was checked on; equals BlockHeader.parentHash
     validatorId: string;            // Node id of the attesting validator
-    attestorPubKey: string;         // Attester's public key (hex)
+    publickey: string[];            // Attester's public key, as in the signature envelope
+    scheme: string;                 // Signature scheme of the attester's key
     verdicts: SetVerdict[];         // One per transaction of the set, in set order
-    signature: string;              // Over the attestation preimage, see above
+    signature: string[];            // Over the attestation preimage, see above; one per component of the scheme
 }
 
 export interface BlockHeader {

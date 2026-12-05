@@ -5,7 +5,7 @@
  * This file contains ALL consensus-related types and interfaces
  */
 
-import { Transaction } from './transaction';
+import { Transaction, SignerPublicKey } from './transaction';
 import { Block, SetAttestation, SetVerdict } from './block';
 
 // ============================================================================
@@ -25,8 +25,9 @@ export type Address = string;
 
 export interface NodeIdentity {
     nodeId: string;
-    publicKey: string;              // Hex-encoded compressed public key
+    publicKey: SignerPublicKey;     // The node's public key: the scheme and its keys
     privateKey?: string;            // Only for current node, from .env
+    mldsaSeed?: string;             // ML-DSA-65 seed (hex, 32 bytes); only for current node, from .env
     address?: string;               // Base58Check encoded address
     role?: string;                  // 'creator' | 'validator'
 }
@@ -56,8 +57,8 @@ export const BOOTSTRAP_MIN_VALIDATORS = 2;
  * writes it into a store that has no policy yet.
  */
 export interface BootstrapPolicy {
-    accountableNode: { nodeId: string; publicKey: string };
-    validators: { validatorId: string; publicKey: string }[];
+    accountableNode: { nodeId: string; publicKey: SignerPublicKey };
+    validators: { validatorId: string; publicKey: SignerPublicKey }[];
     approvalThreshold: number;          // validator signatures required on the Accountable Node's approveApplication
     approvalSender: string;             // validatorId whose address sends the approveApplication transaction
 }
@@ -201,8 +202,8 @@ export type ValidatorStatus = 'APPROVAL_REQUESTED' | 'ACTIVE' | 'UNBONDING' | 'S
 
 export interface ValidatorData {
     vid: string;                                // Validator ID
-    /** The validator's registered public keys (compressed secp256k1, 66 hex characters); an attestation or a signature by any of them is the validator's */
-    publicKeys: string[];
+    /** The validator's registered public keys; an attestation or a signature by any of them is the validator's */
+    publicKeys: SignerPublicKey[];
     status: ValidatorStatus;                    // Validator status
     deposit: string;                            // SBRIT amount deposited
     joinedAt: number;                           // Unix timestamp
@@ -213,8 +214,8 @@ export interface ValidatorData {
  */
 export interface ValidatorKeyChangeParams {
     validatorId: string;
-    /** Compressed secp256k1 public key, 66 hex characters */
-    publicKey: string;
+    /** The public key to add or remove */
+    publicKey: SignerPublicKey;
 }
 
 // ============================================================================
@@ -243,7 +244,7 @@ export interface ValidatorKeyPair {
 export interface ValidatorInfo {
     id: string;
     /** The validator's registered public keys */
-    publicKeys: string[];
+    publicKeys: SignerPublicKey[];
 }
 
 /**
@@ -252,8 +253,9 @@ export interface ValidatorInfo {
   */
 export interface IValidator {
     validatorId: string;
-    publicKey: string;
+    publicKey: SignerPublicKey;
     privateKey: string;
+    mldsaSeed: string;
     address: string;
     idHash: Buffer;
     validateSet(setNumber: number, parentHash: string, transactions: Transaction[], creatorId: string, signatureChecks?: Array<{ valid: boolean; error?: string }>): Promise<SetAttestation>;
@@ -439,7 +441,7 @@ export interface EpochInfo {
 
 export interface AccountableNode {
     id: NodeId;
-    publicKey: string;
+    publicKey: SignerPublicKey;
     business: {
         name: string;
         registration: string;
@@ -651,8 +653,8 @@ export interface AccountableNodeData {
     /** Current lifecycle status */
     status: AccountableNodeStatus;
 
-    /** The node's registered public keys (compressed secp256k1, 66 hex characters); a signature by any of them is the node's */
-    publicKeys: string[];
+    /** The node's registered public keys; a signature by any of them is the node's */
+    publicKeys: SignerPublicKey[];
 
     /** Required business disclosure information */
     disclosure: AccountableNodeDisclosure;
@@ -739,8 +741,8 @@ export interface AccountableNodeDepositParams {
     nodeId: string;
     /** SBRIT amount to lock */
     amount: string;
-    /** Application only: the node's public keys (compressed secp256k1, 66 hex characters); the sender's key is one of them */
-    publicKeys?: string[];
+    /** Application only: the node's public keys; the sender's key is one of them */
+    publicKeys?: SignerPublicKey[];
     /** Application only */
     disclosure?: AccountableNodeDisclosure;
     /** Application only */
@@ -763,8 +765,8 @@ export interface AccountableNodeDepositResult {
  */
 export interface AccountableNodeRegisterParams {
     nodeId: string;
-    /** The node's public keys (compressed secp256k1, 66 hex characters); the sender's key is one of them */
-    publicKeys: string[];
+    /** The node's public keys; the sender's key is one of them */
+    publicKeys: SignerPublicKey[];
     disclosure: AccountableNodeDisclosure;
     verifications: AccountableNodeVerification[];
 }
@@ -774,8 +776,8 @@ export interface AccountableNodeRegisterParams {
  */
 export interface AccountableNodeKeyChangeParams {
     nodeId: string;
-    /** Compressed secp256k1 public key, 66 hex characters */
-    publicKey: string;
+    /** The public key to add or remove */
+    publicKey: SignerPublicKey;
 }
 
 /**

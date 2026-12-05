@@ -18,9 +18,18 @@ export enum TxType {
     BOOTSTRAP_CALL = 'bootstrap_call',         // bootstrap method call during the bootstrap; no fee
 }
 
-export interface TransactionSignature {
-    publickey: string;            // Signer's public key (hex, compressed 33 bytes }
-    signature: string;            // Signer's signature (hex)
+// The signature scheme of every signer: an ECDSA secp256k1 signature and an ML-DSA-65 signature, both must verify
+export const SCHEME_SECP256K1_MLDSA65 = 'secp256k1+ml-dsa-65';
+
+// A public key as it is stored and carried: the scheme and the keys of its components, in the scheme's order
+export interface SignerPublicKey {
+    publickey: string[];          // [secp256k1 public key (hex, compressed 33 bytes), ML-DSA-65 public key (Base64, 1,952 bytes)]
+    scheme: string;               // SCHEME_SECP256K1_MLDSA65
+}
+
+// The signature envelope: the signer's public key and one signature per component, in the scheme's order
+export interface TransactionSignature extends SignerPublicKey {
+    signature: string[];          // [ECDSA signature (DER, hex), ML-DSA-65 signature (Base64, 3,309 bytes)]
 };
 
 // In Phase 1-Alpha defined here as fixed. Get it from global config in Phase 1-Beta and later
@@ -162,8 +171,9 @@ export interface TxIdComponents {
 }
 
 export interface TxSignParam {
-    publickey: string;
-    privatekey: string;
+    publickey: string[];          // [secp256k1 public key (hex), ML-DSA-65 public key (Base64)]
+    privatekey: string;           // secp256k1 private key (hex, 32 bytes)
+    mldsaseed: string;            // ML-DSA-65 seed (hex, 32 bytes)
 }
 
 // Maximum allowed signatures for multisig transactions, increase this if needed for complex governance
@@ -221,9 +231,7 @@ export interface MintTx extends Omit<TransactionBase, 'fee'> {
 
 export type PendingMultisigStatus = 'pending' | 'submitted' | 'expired' | 'stale';
 
-export interface PendingMultisigSignature {
-    publickey: string;
-    signature: string;
+export interface PendingMultisigSignature extends TransactionSignature {
     receivedAt: number;
 }
 
@@ -233,7 +241,7 @@ export interface PendingMultisigTx {
     contract: string;                    // target contract address
     method: string;
     thresholdM: number;                  // from the contract's policy at creation
-    authorizedSigners: string[];         // snapshot from the contract's policy at creation
+    authorizedSigners: SignerPublicKey[]; // snapshot from the contract's policy at creation
     signatures: PendingMultisigSignature[];
     status: PendingMultisigStatus;
     createdAt: number;
