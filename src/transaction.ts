@@ -163,7 +163,7 @@ export interface TxIdComponents {
 
 // The key a transaction is signed with: the signer's public key together with its secret
 export interface TxSignParam extends SignerPublicKey {
-    keysecret: string;            // the secret that belongs to the public key, as one string in the form the scheme defines
+    keysecret: string;            // the secret that belongs to the public key: the Base32 of the secret bytes of the scheme. Not the longer secret string a person keeps, which carries its scheme and is decoded once where it is read
 }
 
 // Maximum allowed signatures for multisig transactions, increase this if needed for complex governance

@@ -80,8 +80,8 @@ export interface ExternalPaymentLimits {
 // Off-chain contract statements: a party signs a statement about a contract off chain, someone else submits it
 // in a contract call, and the contract verifies the signature through the sandbox. The canonical string is
 // `<kind>|<chainId>|<cid>|<fields joined by |>`, no escaping, so a field may not contain '|'. The signer's public
-// key is one of the fields, where the contract's own preimage places it, as one string: the Base64 of the bytes
-// of the scheme's public key. Built and checked by the SDK
+// key is one of the fields, where the contract's own preimage places it, as the public key string a person
+// handles: Base32, with its scheme and a checksum inside. Built and checked by the SDK
 // (signContractStatement / verifyContractStatement); the sale acceptance is the first kind.
 // ----------------------------------------------------------------------------
 
@@ -103,7 +103,7 @@ export const SALE_ACCEPTANCE_KIND = 'SBRIT-EXTERNAL-PAYMENT-ACCEPT';
 export interface SaleAcceptance {
     saleId: string;
     buyerAddress: string;               // the address the SBRIT is credited to; the address of buyerPublicKey
-    buyerPublicKey: string;             // the buyer's public key as one string: the Base64 of the bytes of the scheme's public key
+    buyerPublicKey: string;             // the buyer's public key as the public key string a person handles: Base32, with its scheme and a checksum inside
     btcRefundAddress: string;           // where an off-chain refund of a short payment goes
 }
 

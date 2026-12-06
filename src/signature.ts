@@ -145,6 +145,7 @@ export type SignatureSource = 'signature' | 'hash';
 
 // A signer's public key as a transaction, a block or the state carries it: the scheme and one entry for each of
 // its components. keysource says what the entries are: the public keys themselves, or where they are kept.
+// A key itself is written in Base32: the standard alphabet in upper case, without padding.
 export interface SignerPublicKey {
     keysource: PublicKeySource;
     publickey: string[];
@@ -153,6 +154,7 @@ export interface SignerPublicKey {
 
 // A signature with its signer, as a transaction or a block carries it. signaturesource says what the entries of
 // signature are: the signatures themselves, or one entry, the hash of them.
+// A signature itself is written in Base32: the standard alphabet in upper case, without padding.
 export interface SignatureEnvelope extends SignerPublicKey {
     signature: string[];
     signaturesource: SignatureSource;
