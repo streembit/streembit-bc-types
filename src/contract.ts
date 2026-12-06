@@ -2,7 +2,8 @@
 
 import { AssetId } from './asset';
 import { BatchOp } from './namespaces';
-import type { SignerPublicKey, TransactionSignature } from './transaction';
+import type { TransactionSignature } from './transaction';
+import { SignerPublicKey } from './signature';
 
 export enum ContractFiles {
     SANDBOX = 'dist/node/smart-contracts/sandbox.js',
@@ -79,8 +80,8 @@ export interface ExternalPaymentLimits {
 // Off-chain contract statements: a party signs a statement about a contract off chain, someone else submits it
 // in a contract call, and the contract verifies the signature through the sandbox. The canonical string is
 // `<kind>|<chainId>|<cid>|<fields joined by |>`, no escaping, so a field may not contain '|'. The signer's public
-// key is one of the fields, where the contract's own preimage places it, as one string: the secp256k1 key in hex
-// directly followed by the ML-DSA-65 key in Base64, 2,670 characters. Built and checked by the SDK
+// key is one of the fields, where the contract's own preimage places it, as one string: the Base64 of the bytes
+// of the scheme's public key. Built and checked by the SDK
 // (signContractStatement / verifyContractStatement); the sale acceptance is the first kind.
 // ----------------------------------------------------------------------------
 
@@ -92,7 +93,7 @@ export interface ContractStatement {
 }
 
 export interface SignedContractStatement extends ContractStatement {
-    signature: TransactionSignature;    // the envelope over the UTF-8 canonical string; its two keys, joined, are one of the fields
+    signature: TransactionSignature;    // the envelope over the UTF-8 canonical string; its public key, as one string, is one of the fields
 }
 
 /** The kind and field order of the external payment contract's buyer acceptance */
@@ -102,7 +103,7 @@ export const SALE_ACCEPTANCE_KIND = 'SBRIT-EXTERNAL-PAYMENT-ACCEPT';
 export interface SaleAcceptance {
     saleId: string;
     buyerAddress: string;               // the address the SBRIT is credited to; the address of buyerPublicKey
-    buyerPublicKey: string;             // the buyer's two keys joined: the secp256k1 key in hex directly followed by the ML-DSA-65 key in Base64
+    buyerPublicKey: string;             // the buyer's public key as one string: the Base64 of the bytes of the scheme's public key
     btcRefundAddress: string;           // where an off-chain refund of a short payment goes
 }
 
@@ -110,7 +111,7 @@ export interface SaleAcceptance {
 export interface SignedSaleAcceptance extends SaleAcceptance {
     chainId: number;
     cid: string;
-    signature: TransactionSignature;    // the buyer's envelope; its two keys, joined, are buyerPublicKey
+    signature: TransactionSignature;    // the buyer's envelope; its public key, as one string, is buyerPublicKey
 }
 
 export interface SaleRecord {

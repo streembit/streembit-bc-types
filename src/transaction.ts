@@ -5,6 +5,7 @@
  */
 
 import { AssetId } from './asset';
+import { SignerPublicKey, SignatureEnvelope } from './signature';
 
 
 // Transaction types as defined in master spec
@@ -18,19 +19,9 @@ export enum TxType {
     BOOTSTRAP_CALL = 'bootstrap_call',         // bootstrap method call during the bootstrap; no fee
 }
 
-// The signature scheme of every signer: an ECDSA secp256k1 signature and an ML-DSA-65 signature, both must verify
-export const SCHEME_SECP256K1_MLDSA65 = 'secp256k1+ml-dsa-65';
 
-// A public key as it is stored and carried: the scheme and the keys of its components, in the scheme's order
-export interface SignerPublicKey {
-    publickey: string[];          // [secp256k1 public key (hex, compressed 33 bytes), ML-DSA-65 public key (Base64, 1,952 bytes)]
-    scheme: string;               // SCHEME_SECP256K1_MLDSA65
-}
-
-// The signature envelope: the signer's public key and one signature per component, in the scheme's order
-export interface TransactionSignature extends SignerPublicKey {
-    signature: string[];          // [ECDSA signature (DER, hex), ML-DSA-65 signature (Base64, 3,309 bytes)]
-};
+// The signature of a transaction is a signature envelope
+export type TransactionSignature = SignatureEnvelope;
 
 // In Phase 1-Alpha defined here as fixed. Get it from global config in Phase 1-Beta and later
 export const SBRIT_FEE_AMOUNT: string = '0.01';
@@ -170,10 +161,9 @@ export interface TxIdComponents {
     sequence: number;
 }
 
-export interface TxSignParam {
-    publickey: string[];          // [secp256k1 public key (hex), ML-DSA-65 public key (Base64)]
-    privatekey: string;           // secp256k1 private key (hex, 32 bytes)
-    mldsaseed: string;            // ML-DSA-65 seed (hex, 32 bytes)
+// The key a transaction is signed with: the signer's public key together with its secret
+export interface TxSignParam extends SignerPublicKey {
+    keysecret: string;            // the secret that belongs to the public key, as one string in the form the scheme defines
 }
 
 // Maximum allowed signatures for multisig transactions, increase this if needed for complex governance

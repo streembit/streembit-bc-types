@@ -5,7 +5,8 @@
  * This file contains ALL consensus-related types and interfaces
  */
 
-import { Transaction, SignerPublicKey } from './transaction';
+import { Transaction } from './transaction';
+import { SignerPublicKey } from './signature';
 import { Block, SetAttestation, SetVerdict } from './block';
 
 // ============================================================================
@@ -26,8 +27,7 @@ export type Address = string;
 export interface NodeIdentity {
     nodeId: string;
     publicKey: SignerPublicKey;     // The node's public key: the scheme and its keys
-    privateKey?: string;            // Only for current node, from .env
-    mldsaSeed?: string;             // ML-DSA-65 seed (hex, 32 bytes); only for current node, from .env
+    keysecret?: string;             // The secret of the node's key, as one string; only for current node, from .env
     address?: string;               // Base58Check encoded address
     role?: string;                  // 'creator' | 'validator'
 }
@@ -254,8 +254,7 @@ export interface ValidatorInfo {
 export interface IValidator {
     validatorId: string;
     publicKey: SignerPublicKey;
-    privateKey: string;
-    mldsaSeed: string;
+    keysecret: string;
     address: string;
     idHash: Buffer;
     validateSet(setNumber: number, parentHash: string, transactions: Transaction[], creatorId: string, signatureChecks?: Array<{ valid: boolean; error?: string }>): Promise<SetAttestation>;

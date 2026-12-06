@@ -71,7 +71,7 @@ test('Transaction type can be instantiated', () => {
 test('AccountableNode type can be instantiated', () => {
   const node: AccountableNode = {
     id: 'node1',
-    publicKey: { publickey: ['pubkey123', 'mldsakey123'], scheme: 'secp256k1+ml-dsa-65' },
+    publicKey: { keysource: 'key', publickey: ['pubkey123', 'mldsakey123'], scheme: 'secp256k1+ml-dsa-65' },
     business: {
       name: 'Test Corp',
       registration: 'REG123',
@@ -98,7 +98,7 @@ test('AccountableNode type can be instantiated', () => {
 test('ValidatorData type can be instantiated', () => {
   const validator: ValidatorData = {
     vid: 'val123',
-    publicKeys: [{ publickey: ['pubkey456', 'mldsakey456'], scheme: 'secp256k1+ml-dsa-65' }],
+    publicKeys: [{ keysource: 'key', publickey: ['pubkey456', 'mldsakey456'], scheme: 'secp256k1+ml-dsa-65' }],
     status: 'ACTIVE',
     deposit: '5000',
     joinedAt: Date.now()

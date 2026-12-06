@@ -79,6 +79,8 @@ const NS = {
     // Undo records for rollback
     UNDO: 'undo/',                          // undo/<index>/<blockHash>/<idx> → Undo record
 
+    SIGNATURE: 'sig/',                      // sig/<signatureHash> → the signatures the hash stands for: the signature entries of the envelope, in the scheme's order
+
     MULTISIG: 'multisig/',
 
     // Lookup requests a contract writes for the Accountable Node: lookup/request/<cid>/<id> → LookupRequest JSON
@@ -177,6 +179,8 @@ export const NSkey = {
     addressTxPrefix: (address: string) => `${NS.ADDRESS_TX}${address}/`,
     stateDiff: (height: number) => `${NS.STATE_DIFF}${height}`,
     blockBatch: (height: number) => `${NS.BLOCK_BATCH}${height}`,
+
+    signature: (signatureHash: string) => `${NS.SIGNATURE}${signatureHash}`,
 
     multisigPending: (id: string) => `${NS.MULTISIG}pending/${id}`,
 

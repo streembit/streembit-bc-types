@@ -4,10 +4,11 @@
  */
 
 import type { Transaction, TransactionSignature } from './transaction';
+import type { SignatureEnvelope } from './signature';
 import type { AssetId } from './asset';
 
 
-// The creator's signature envelope (publickey, scheme, signature) with the creator's id
+// The creator's signature envelope (keysource, publickey, scheme, signature, signaturesource) with the creator's id
 export interface CreatorApproval extends TransactionSignature {
     creatorId: string;              // address or 32B id
 }
@@ -22,15 +23,14 @@ export interface SetVerdict {
  * The attestation of the set the block was built from. The validator signs once per set, over the
  * deterministic JSON of { setNumber, parentHash, verdicts }. A transaction is attested when its txid is
  * marked valid here. The fee of every included transaction goes to the attester's address.
+ * The attestation is the attester's signature envelope (keysource, publickey, scheme, signature, signaturesource)
+ * over that preimage, with the fields of the set.
  */
-export interface SetAttestation {
+export interface SetAttestation extends SignatureEnvelope {
     setNumber: number;              // The creator's set counter, for the logs
     parentHash: string;             // Hash of the block the set was checked on; equals BlockHeader.parentHash
     validatorId: string;            // Node id of the attesting validator
-    publickey: string[];            // Attester's public key, as in the signature envelope
-    scheme: string;                 // Signature scheme of the attester's key
     verdicts: SetVerdict[];         // One per transaction of the set, in set order
-    signature: string[];            // Over the attestation preimage, see above; one per component of the scheme
 }
 
 export interface BlockHeader {

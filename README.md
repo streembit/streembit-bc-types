@@ -39,6 +39,7 @@ Every module below is re-exported from the package root.
 - `namespaces`: `BatchOp`, the `NSkey` storage key builders, `NamespaceKey`, `NamespaceValue`.
 - `contract`: `ContractFiles`, contract execution result types, external payment sale types, contract statement types, `SALE_ACCEPTANCE_KIND`, `IdentityRecord`, `LookupRequest`.
 - `blocktransport`: the `BlockTransport` interface.
+- `signature`: the signature scheme names (`SCHEME_` constants, `SIGNATURE_SCHEMES`, `SignatureScheme`), `SIGNATURE_CONTEXT_TEXT`, and the shapes a transaction, a block or the state carries: `SignerPublicKey` with `keysource`, `SignatureEnvelope` with `signaturesource`.
 - `p2p`: signed peer protocol messages — `BlockCursor`, `BlockEnvelope`, `LatestResponse`, `BlockRangeRequest`, `BlockRangeResponse`, `StateDiffRangeResponse`.
 
 ## Build and test
