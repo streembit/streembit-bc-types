@@ -214,8 +214,8 @@ export interface ValidatorData {
  */
 export interface ValidatorKeyChangeParams {
     validatorId: string;
-    /** The public key to add or remove */
-    publicKey: SignerPublicKey;
+    /** The public key to add or remove, as its public key string */
+    publicKey: string;
 }
 
 // ============================================================================
@@ -740,8 +740,8 @@ export interface AccountableNodeDepositParams {
     nodeId: string;
     /** SBRIT amount to lock */
     amount: string;
-    /** Application only: the node's public keys; the sender's key is one of them */
-    publicKeys?: SignerPublicKey[];
+    /** Application only: the node's public keys, each as its public key string; the sender's key is one of them */
+    publicKeys?: string[];
     /** Application only */
     disclosure?: AccountableNodeDisclosure;
     /** Application only */
@@ -764,8 +764,8 @@ export interface AccountableNodeDepositResult {
  */
 export interface AccountableNodeRegisterParams {
     nodeId: string;
-    /** The node's public keys; the sender's key is one of them */
-    publicKeys: SignerPublicKey[];
+    /** The node's public keys, each as its public key string; the sender's key is one of them */
+    publicKeys: string[];
     disclosure: AccountableNodeDisclosure;
     verifications: AccountableNodeVerification[];
 }
@@ -775,8 +775,8 @@ export interface AccountableNodeRegisterParams {
  */
 export interface AccountableNodeKeyChangeParams {
     nodeId: string;
-    /** The public key to add or remove */
-    publicKey: SignerPublicKey;
+    /** The public key to add or remove, as its public key string */
+    publicKey: string;
 }
 
 /**
