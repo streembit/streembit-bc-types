@@ -1,6 +1,6 @@
 {
   "name": "streembit-bc-types",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "description": "Streembit Blockchain Types",
   "license": "MIT",
   "repository": {
@@ -18,7 +18,7 @@
     "node": ">=26.0.0"
   },
   "scripts": {
-    "clean": "rimraf dist",
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
     "prebuild": "npm run clean",
     "build": "tsc",
     "prepare": "npm run build",
@@ -46,7 +46,6 @@
   ],
   "devDependencies": {
     "@types/node": "26.6.6",
-    "rimraf": "^6.0.1",
     "ts-node": "^10.9.2",
     "tsconfig-paths": "^4.2.0",
     "tsx": "4.23.15",
