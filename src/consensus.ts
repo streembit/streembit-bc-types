@@ -210,6 +210,15 @@ export interface ValidatorData {
 }
 
 /**
+ * Parameters for the validator contract's setRewardAddress() method
+ */
+export interface ValidatorRewardAddressParams {
+    validatorId: string;
+    /** The address the validator's mint reward is paid to */
+    rewardAddress: string;
+}
+
+/**
  * Parameters for the validator contract's addKey() and removeKey() methods
  */
 export interface ValidatorKeyChangeParams {
@@ -768,6 +777,15 @@ export interface AccountableNodeRegisterParams {
     publicKeys: string[];
     disclosure: AccountableNodeDisclosure;
     verifications: AccountableNodeVerification[];
+}
+
+/**
+ * Parameters for setRewardAddress() contract method
+ */
+export interface AccountableNodeRewardAddressParams {
+    nodeId: string;
+    /** The address the Accountable Node's mint reward is paid to */
+    rewardAddress: string;
 }
 
 /**

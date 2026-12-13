@@ -156,8 +156,9 @@ export const NSkey = {
     governanceCurrentMintRules: () => `${NS.GOVERNANCE_BASE}rules/mint/current`,                // current minting rules version so to avoid fetching/iterating all versions
 
     mintLastProcessingTime: () => `${NS.MINT}last_processing_time`,                             //  timestamp of last mint processing
-    mintLastProcessedEpoch: () => `${NS.MINT}lastEpoch`,
-    mintTotalMinted: () => `${NS.MINT}totalMinted`,                                             //  total SBRIT minted on the chain
+    mintLastProcessedEpoch: () => `${NS.MINT}last_epoch`,
+    mintTotalMinted: () => `${NS.MINT}total_minted`,                                            //  total SBRIT minted on the chain
+    mintRewardAddress: (id: string) => `${NS.MINT}reward_address/${id}`,                        //  the address a participant's mint reward is paid to, by node id or validator id
     
     contractByName: (name: string) => `${ NS.CONTRACT_BY_NAME }${name}`,
 
