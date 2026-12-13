@@ -157,6 +157,7 @@ export const NSkey = {
 
     mintLastProcessingTime: () => `${NS.MINT}last_processing_time`,                             //  timestamp of last mint processing
     mintLastProcessedEpoch: () => `${NS.MINT}lastEpoch`,
+    mintTotalMinted: () => `${NS.MINT}totalMinted`,                                             //  total SBRIT minted on the chain
     
     contractByName: (name: string) => `${ NS.CONTRACT_BY_NAME }${name}`,
 

@@ -832,8 +832,8 @@ export enum AccountableNodeEventType {
 
 // Minting
 
-/** Issuance ends 100,000 hours after the genesis timestamp: no mint slot ending later is issued */
-export const MINT_ISSUANCE_END_MILLISECONDS = 100000 * 3600000;
+/** Maximum total SBRIT supply: a mint that would take the minted total above it is not issued */
+export const MINT_MAX_SUPPLY = "10000000";
 
 /** While a participant's deposit is below its target, this percentage of each reward is paid out and the rest is locked */
 export const MINT_DEPOSIT_FILL_PAYOUT_PERCENT = 5;
