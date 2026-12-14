@@ -36,7 +36,7 @@ export interface TransactionBase {
     // Protocol version
     version: number;                // Currently 1
 
-    chainId: number;                // Chain ID for replay protection eg. devnet = 1337 as defined in the config file
+    chainId: number;                // Chain ID for replay protection: one of NETWORK_CHAIN_IDS of ./chain
 
     // Transaction identification
     type: TxType;
