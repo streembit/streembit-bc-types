@@ -29,6 +29,7 @@ import { TxType, NSkey } from 'streembit-bc-types';
 
 Every module below is re-exported from the package root.
 
+- `chain`: `CHAIN_VERSION`, the protocol versions of the chain.
 - `account`: address prefix constants, `AccountType`, `AccountMeta`, `AccountState`.
 - `asset`: `AssetId` (SBRIT), `AssetMeta`, `SBRITConfig`, `AssetConfig`.
 - `block`: block and header types, `SetAttestation`, `CreatorApproval`, `GENESIS_PARENT_HASH`, `BlockIndex`, state diff types.
@@ -39,7 +40,7 @@ Every module below is re-exported from the package root.
 - `namespaces`: `BatchOp`, the `NSkey` storage key builders, `NamespaceKey`, `NamespaceValue`.
 - `contract`: `ContractFiles`, contract execution result types, external payment sale types, contract statement types, `SALE_ACCEPTANCE_KIND`, `IdentityRecord`, `LookupRequest`.
 - `blocktransport`: the `BlockTransport` interface.
-- `signature`: the signature scheme names (`SCHEME_` constants, `SIGNATURE_SCHEMES`, `SignatureScheme`), `SIGNATURE_CONTEXT_TEXT`, and the shapes a transaction, a block or the state carries: `SignerPublicKey` with `keysource`, `SignatureEnvelope` with `signaturesource`.
+- `signature`: the signature scheme names (`SCHEME_` constants, `SIGNATURE_SCHEMES`, `SignatureScheme`), `CHAIN_SCHEMES` (the schemes each protocol version accepts), `SIGNATURE_CONTEXT_TEXT`, and the shapes a transaction, a block or the state carries: `SignerPublicKey` with `keysource`, `SignatureEnvelope` with `signaturesource`.
 - `p2p`: signed peer protocol messages — `BlockCursor`, `BlockEnvelope`, `LatestResponse`, `BlockRangeRequest`, `BlockRangeResponse`, `StateDiffRangeResponse`.
 
 ## Build and test

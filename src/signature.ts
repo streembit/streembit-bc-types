@@ -3,6 +3,8 @@
     That allows type safety in SignerPublicKey
 */
 
+import { CHAIN_VERSION } from './chain';
+
 // secp256k1 signature scheme
 export const SCHEME_SECP256K1 = 'secp256k1';
 export const SCHEME_SECP256R1 = 'secp256r1';                    // ECDSA on NIST P-256
@@ -135,6 +137,11 @@ export const SIGNATURE_SCHEMES = [
 
 // One of the listed scheme names
 export type SignatureScheme = typeof SIGNATURE_SCHEMES[number];
+
+// The signature schemes each protocol version accepts
+export const CHAIN_SCHEMES: Readonly<Record<number, readonly SignatureScheme[]>> = {
+    [CHAIN_VERSION.V1]: [SCHEME_ED25519_MLDSA65]
+};
 
 
 // What the entries of publickey hold: the keys themselves, or the location of the keys

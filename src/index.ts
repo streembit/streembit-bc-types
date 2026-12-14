@@ -1,5 +1,6 @@
 
 
+export * from './chain';
 export * from './account';
 export * from './asset';
 export * from './block';

@@ -4,7 +4,10 @@ import {
   POC_CONSTANTS,
   ADDRESS_PREFIX_USER,
   ADDRESS_PREFIX_CONTRACT,
-  SALE_ACCEPTANCE_KIND
+  SALE_ACCEPTANCE_KIND,
+  CHAIN_VERSION,
+  CHAIN_SCHEMES,
+  SCHEME_ED25519_MLDSA65
 } from '../src/index';
 
 test('POC_CONSTANTS.MIN_VALIDATORS has correct value', () => {
@@ -62,4 +65,11 @@ test('ADDRESS_PREFIX_CONTRACT has correct value for CB prefix', () => {
 test('SALE_ACCEPTANCE_KIND is the kind of the external payment contract buyer acceptance', () => {
   assert.strictEqual(SALE_ACCEPTANCE_KIND, 'SBRIT-EXTERNAL-PAYMENT-ACCEPT');
   assert.ok(!SALE_ACCEPTANCE_KIND.includes('|'));
+});
+
+test('CHAIN_SCHEMES: protocol version 1 accepts exactly ed25519+ml-dsa-65', () => {
+  assert.strictEqual(CHAIN_VERSION.V1, 1);
+  assert.deepStrictEqual(Object.keys(CHAIN_SCHEMES), [String(CHAIN_VERSION.V1)]);
+  assert.deepStrictEqual(CHAIN_SCHEMES[CHAIN_VERSION.V1], [SCHEME_ED25519_MLDSA65]);
+  assert.strictEqual(SCHEME_ED25519_MLDSA65, 'ed25519+ml-dsa-65');
 });
