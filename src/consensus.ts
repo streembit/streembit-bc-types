@@ -8,6 +8,7 @@
 import { Transaction } from './transaction';
 import { SignerPublicKey } from './signature';
 import { Block, SetAttestation, SetVerdict } from './block';
+import { NetworkName } from './chain';
 
 // ============================================================================
 // Basic Type Aliases
@@ -313,7 +314,7 @@ export interface Coalition {
 
 export interface PoCEngineConfig {
     chainId: number;
-    network: 'mainnet' | 'testnet' | 'devnet';
+    network: NetworkName;
 
     // Timing
     slotMs: number;

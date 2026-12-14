@@ -29,7 +29,7 @@ import { TxType, NSkey } from 'streembit-bc-types';
 
 Every module below is re-exported from the package root.
 
-- `chain`: `CHAIN_VERSION`, the protocol versions of the chain.
+- `chain`: `CHAIN_VERSION`, the protocol versions of the chain; `NETWORKS` and `NetworkName`, the networks; `NETWORK_VERSION`, the protocol version each network runs; `CHAIN_ID` and `NETWORK_CHAIN_IDS`, the chain ids of each network.
 - `account`: address prefix constants, `AccountType`, `AccountMeta`, `AccountState`.
 - `asset`: `AssetId` (SBRIT), `AssetMeta`, `SBRITConfig`, `AssetConfig`.
 - `block`: block and header types, `SetAttestation`, `CreatorApproval`, `GENESIS_PARENT_HASH`, `BlockIndex`, state diff types.
