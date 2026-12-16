@@ -257,21 +257,6 @@ export interface ValidatorInfo {
     publicKeys: SignerPublicKey[];
 }
 
-/**
-  * Validator instance interface for local validators with private keys
-  * Used for signing transactions with validator attestation
-  */
-export interface IValidator {
-    validatorId: string;
-    publicKey: SignerPublicKey;
-    keysecret: string;              // The secret of the validator's key: the Base32 of the secret bytes of the scheme of publicKey
-    address: string;
-    idHash: Buffer;
-    validateSet(setNumber: number, parentHash: string, transactions: Transaction[], creatorId: string, signatureChecks?: Array<{ valid: boolean; error?: string }>): Promise<SetAttestation>;
-    /** One signature per set over { setNumber, parentHash, verdicts }; the attestation the block header carries. */
-    signSet(setNumber: number, parentHash: string, verdicts: SetVerdict[]): Promise<SetAttestation>;
-}
-
 // ============================================================================
 // Fraud and Coalition
 // ============================================================================
