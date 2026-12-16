@@ -5,7 +5,7 @@
  */
 
 import { AssetId } from './asset';
-import { SignerPublicKey, SignatureEnvelope } from './signature';
+import { SignerPublicKey, SignatureEnvelope, DetachedSignatures } from './signature';
 
 
 // Transaction types as defined in master spec
@@ -237,6 +237,14 @@ export interface PendingMultisigTx {
     createdAt: number;
     expiresAt: number;                   // unsignedTx.timestamp + 1 hour
     submittedTxId?: string;
+}
+
+// ============= Transaction submission =============
+
+/** POST /api/v1/transactions: the transaction, its envelopes in the compact form, with the public keys and signatures of its signers */
+export interface TransactionSubmission {
+    transaction: Transaction;
+    detached: DetachedSignatures;
 }
 
 // ============= Multisig route messages =============

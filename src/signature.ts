@@ -153,6 +153,7 @@ export type SignatureSource = 'signature' | 'hash';
 // A signer's public key as a transaction, a block or the state carries it: the scheme and one entry for each of
 // its components. keysource says what the entries are: the public keys themselves, or where they are kept.
 // A key itself is written in Base32: the standard alphabet in upper case, without padding.
+// With keysource 'location', publickey has one entry: the signer's address.
 export interface SignerPublicKey {
     keysource: PublicKeySource;
     publickey: string[];
@@ -162,7 +163,16 @@ export interface SignerPublicKey {
 // A signature with its signer, as a transaction or a block carries it. signaturesource says what the entries of
 // signature are: the signatures themselves, or one entry, the hash of them.
 // A signature itself is written in Base32: the standard alphabet in upper case, without padding.
+// The compact form, which a transaction and a block header carry: keysource 'location' with the signer's address,
+// and signaturesource 'hash' with the signature hash.
 export interface SignatureEnvelope extends SignerPublicKey {
     signature: string[];
     signaturesource: SignatureSource;
+}
+
+// The public keys and signatures that compact envelopes stand for, carried beside a transaction, a set or a block:
+// one collection for all of its signers.
+export interface DetachedSignatures {
+    publicKeys: Record<string, SignerPublicKey>;    // by signer address: the key itself, keysource 'key'
+    signatures: Record<string, string[]>;           // by signature hash: the signature entries, in the scheme's order
 }

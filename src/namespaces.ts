@@ -43,9 +43,11 @@ const NS = {
     BOOTSTRAP: 'bootstrap/',
 
     // Accounts & balances
-    ACCT_META: 'acct/',             // acct/<address>/meta → AccountMeta
-    ACCT_BAL: 'acct/',              // acct/<address>/balance/<asset> → decimal string
-    ACCT_SEQ: 'acct/',              // acct/<address>/sequence → number
+    //   acct/<address>/meta → AccountMeta
+    //   acct/<address>/balance/<asset> → decimal string
+    //   acct/<address>/sequence → number
+    //   acct/<address>/publickey → SignerPublicKey with keysource 'key': the public key of the address
+    ACCT: 'acct/',
 
     // Contract code & state
     CODE_METAV1: 'code/v1/meta/',       // code/meta/<codeLocationHash> 
@@ -79,7 +81,9 @@ const NS = {
     // Undo records for rollback
     UNDO: 'undo/',                          // undo/<index>/<blockHash>/<idx> → Undo record
 
-    SIGNATURE: 'sig/',                      // sig/<signatureHash> → the signatures the hash stands for: the signature entries of the envelope, in the scheme's order
+    // sig/<signatureHash> → the signatures the hash stands for: the deterministic JSON of the signature entries of the
+    // envelope, in the scheme's order. The value is the bytes the hash is taken over.
+    SIGNATURE: 'sig/',
 
     MULTISIG: 'multisig/',
 
@@ -117,9 +121,10 @@ export const NSkey = {
     bootstrapCompletion: () => `${NS.BOOTSTRAP}completed`,
 
     // Account keys
-    accountMeta: (address: string) => `${NS.ACCT_META}${address}/meta`,
-    accountBalance: (address: string, asset: string) => `${NS.ACCT_BAL}${address}/balance/${asset}`,
-    accountSequence: (address: string) => `${NS.ACCT_SEQ}${address}/sequence`,
+    accountMeta: (address: string) => `${NS.ACCT}${address}/meta`,
+    accountBalance: (address: string, asset: string) => `${NS.ACCT}${address}/balance/${asset}`,
+    accountSequence: (address: string) => `${NS.ACCT}${address}/sequence`,
+    accountPublicKey: (address: string) => `${NS.ACCT}${address}/publickey`,
 
     // Contract keys
     contractCodeBytes: (codeHash: string, version: string) => `${NS.CODE_BYTES}${version}/${codeHash}`,
