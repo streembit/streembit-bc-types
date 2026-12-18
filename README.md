@@ -30,10 +30,10 @@ import { TxType, NSkey } from 'streembit-bc-types';
 Every module below is re-exported from the package root.
 
 - `chain`: `CHAIN_VERSION`, the protocol versions of the chain; `NETWORKS` and `NetworkName`, the networks; `NETWORK_VERSION`, the protocol version each network runs; `CHAIN_ID` and `NETWORK_CHAIN_IDS`, the chain ids of each network.
-- `account`: address prefix constants, `AccountType`, `AccountMeta`, `AccountState`.
+- `account`: address prefix constants, `AccountType`, `AccountMeta`.
 - `asset`: `AssetId` (SBRIT), `AssetMeta`, `SBRITConfig`, `AssetConfig`.
 - `block`: block and header types, `SetAttestation`, `CreatorApproval`, `GENESIS_PARENT_HASH`, `BlockIndex`, state diff types.
-- `consensus`: Proof of Collaboration types — node and peer identity, bootstrap policy, `POC_CONSTANTS`, validator, deposit, whitelist/blacklist, fraud, engine and protocol message types, Accountable Node types and enums, governance and mint rule sets, mint constants.
+- `consensus`: node and peer identity, bootstrap policy, validator, deposit, whitelist/blacklist, fraud, engine and protocol message types, Accountable Node types and enums, governance and mint rule sets, mint constants.
 - `errors`: `ErrorCode` enum and `ErrorContext`.
 - `routes`: REST route path constants (`PEER`, `CHAIN`, `BLOCK`, `TX`, `VALIDATOR`, `P2P_ROUTES`) and their route types, `PEER_AUTH_HEADERS`, `MAX_BLOCK_COUNT`, `buildBlockByHashRoute`, `buildTxByIdRoute`.
 - `transaction`: `TxType`, the transaction interfaces and the `Transaction` union, fee and mint constants, contract metadata and version types, `TransactionSubmission` (the body of a transaction submission), pending multisig record and multisig route messages.

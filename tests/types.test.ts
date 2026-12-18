@@ -1,41 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert';
 import type {
-  AccountState,
   Block,
   Transaction,
   AccountableNode,
   ValidatorData
 } from '../src/index';
-
-test('AccountState type can be instantiated with valid user account', () => {
-  const account: AccountState = {
-    address: 'S123abc',
-    type: 'user',
-    balances: { SBRIT: '1000' },
-    spendable: { SBRIT: '1000' }
-  };
-
-  assert.strictEqual(account.type, 'user');
-  assert.strictEqual(account.balances.SBRIT, '1000');
-});
-
-test('AccountState type can be instantiated with contract account', () => {
-  const account: AccountState = {
-    address: 'C456def',
-    type: 'contract',
-    balances: { SBRIT: '2000' },
-    spendable: { SBRIT: '2000' },
-    contractInfo: {
-      cid: 'abc123',
-      codeHash: 'hash456',
-      deployedAt: 100
-    }
-  };
-
-  assert.strictEqual(account.type, 'contract');
-  assert.strictEqual(account.contractInfo?.cid, 'abc123');
-});
 
 test('Block type can be instantiated', () => {
   const block: Block = {

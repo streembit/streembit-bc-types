@@ -1,7 +1,7 @@
 // node/src/types/consensus.ts
 
 /**
- * Consensus types for Proof of Collaboration (PoC)
+ * Consensus types
  * This file contains ALL consensus-related types and interfaces
  */
 
@@ -81,45 +81,6 @@ export interface BootstrapCompletion {
     completedAt: number;                // the approving transaction's timestamp
 }
 
-
-export interface PoCRequirements {
-    // Block creator requirements
-    accountableEntity: boolean;          // Must be registered business
-    minimumAssets: number;               // $1,000,000 USD
-    depositMultiplier: number;           // 2 (D ≥ 2×TV)
-
-    // Validator requirements  
-    minimumValidators: number;           // 300 validators minimum
-    validatorSelectionMethod: 'random';  // True random selection
-    wealthIndependentSelection: true;    // No advantage from wealth/stake
-
-    // Technical requirements
-    minBandwidth: number;                // 1 Mbps
-    hardwareRequirement: 'standard';     // Generic laptop/desktop
-}
-
-export const POC_CONSTANTS = {
-    MIN_VALIDATORS: 2,
-    DEPOSIT_MULTIPLIER: 2,
-    MIN_ASSETS_USD: 5_000_000,
-    BLOCK_FINALIZE_WINDOW: 60,          // 60 seconds per white paper
-
-    // Approved jurisdictions for accountability
-    APPROVED_JURISDICTIONS: ['US', 'UK', 'EU', 'JP', 'AU', 'CH'] as const,
-
-    // Additional constants for engine
-    TOPIC_POC_PROPOSAL: 'poc/proposal',
-    TOPIC_POC_APPROVAL: 'poc/approval',
-    TOPIC_POC_COMMIT: 'poc/commit',
-    TOPIC_TX: 'mempool/tx',
-    DEFAULT_ACTIVE_SET_SIZE: 7,         // Practical active validator set
-    DEFAULT_QUORUM_THRESHOLD: 0.67,     // 2/3 + 1 for BFT
-    INSTANT_MODE_TIMEOUT_MS: 500,
-    EPOCH_MODE_SLOT_MS: 2000,
-    MAX_CLOCK_DRIFT_MS: 500,
-    SHADOW_DELAY_1_MS: 150,
-    SHADOW_DELAY_2_MS: 300,
-} as const;
 
 // ============================================================================
 // Block and Validator Types
@@ -294,44 +255,6 @@ export interface Coalition {
 }
 
 // ============================================================================
-// Engine Configuration
-// ============================================================================
-
-export interface PoCEngineConfig {
-    chainId: number;
-    network: NetworkName;
-
-    // Timing
-    slotMs: number;
-    epochLengthSlots: number;
-
-    // Validator configuration
-    activeSetSize: number;               // Active validators per epoch (e.g., 7)
-    totalValidatorPoolSize: number;      // Total eligible validators
-    quorumThreshold: number;             // e.g., 0.67 for 2/3+1
-
-    // Block limits
-    maxBlockBytes: number;
-    maxBlockTxs: number;
-
-    // Modes
-    blockMode: BlockMode;
-    shadowValidatorsEnabled: boolean;
-
-    // Protocol parameters
-    depositMultiplier: number;           // 2 per white paper
-    finalityDepth: number;
-
-    // Development options
-    dev?: {
-        enableUnsafeOps?: boolean;
-        skipDepositCheck?: boolean;
-        skipAccountabilityCheck?: boolean;
-        forceCoordinator?: string;
-    };
-}
-
-// ============================================================================
 // Protocol Messages
 // ============================================================================
 
@@ -479,7 +402,7 @@ export interface GovernanceRuleset {
 }
 
 /**
-  * Accountable Node types for Proof of Collaboration consensus
+  * Accountable Node types
   * Defines registration, verification, and lifecycle management for accountable nodes
   */
 

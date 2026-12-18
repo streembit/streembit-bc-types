@@ -28,32 +28,3 @@ export interface AccountMeta {
     // Versioning
     version: number;             // Currently 1
 }
-
-// Account state for RPC responses
-export interface AccountState {
-    address: string;             // Base58Check address
-    type: AccountType;
-
-    // Balances
-    balances: {
-        SBRIT: string;            // SBRIT balance (8 decimals)
-    };
-
-    // Spendable vs encumbered view
-    spendable: {
-        SBRIT: string;
-    };
-
-    // Contract-governed encumbrances (not base balances)
-    encumbered?: {
-        pocDeposit?: string;      // PoC validator deposit
-        escrow?: string;          // Escrow amounts
-    };
-
-    // Contract-specific
-    contractInfo?: {
-        cid: string;              // Contract ID
-        codeHash: string;
-        deployedAt: number;
-    };
-}

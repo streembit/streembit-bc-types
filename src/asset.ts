@@ -24,7 +24,7 @@ export interface SBRITConfig {
 
   // Use cases
   uses: readonly [
-    'poc_deposits',           // Security deposits for validators
+    'validator_deposits',     // Security deposits for validators
     'slashing',              // Fraud penalties (burned)
     'block_rewards'         // Validator compensation
   ];

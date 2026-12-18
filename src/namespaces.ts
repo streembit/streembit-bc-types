@@ -62,11 +62,6 @@ const NS = {
     // Accountable node base path
     ACCOUNTABLE_NODE_BASE: "acnode/",
 
-    // PoC consensus
-    WHITELIST: 'poc/whitelist/', // poc/whitelist/<pubkey> → Whitelist entry
-    BLACKLIST: 'poc/blacklist/', // poc/blacklist/<pubkey> → Blacklist entry
-    DEPOSITS: 'poc/deposits/',  // poc/deposits/<address> → Deposit info
-
     // Validators - Phase 1 implementation
     VALIDATOR_BASE: 'validator/',       // Base prefix for all validator data
     // Full paths constructed as:
@@ -144,11 +139,6 @@ export const NSkey = {
     accountableNodeList: () => `${NS.ACCOUNTABLE_NODE_BASE}list/active`,
     // Events for accountable nodes eg. cases of misbehavior, confiscations, slashing, etc.
     accountableNodeEvent: (nodeId: string, eventId: string) => `${NS.ACCOUNTABLE_NODE_BASE}event/${eventId}/${nodeId}`,
-
-    // PoC keys
-    whitelist: (nodeId: string) => `${NS.WHITELIST}${nodeId}`,
-    blacklist: (nodeId: string) => `${NS.BLACKLIST}${nodeId}`,
-    deposit: (nodeId: string) => `${NS.DEPOSITS}${nodeId}`,
 
     // Validator keys
     validatorData: (vid: string) => `${NS.VALIDATOR_BASE}${vid}/data`,
